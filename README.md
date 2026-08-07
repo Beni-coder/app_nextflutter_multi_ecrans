@@ -104,6 +104,47 @@ data (RecipeRepository)  →  providers (ChangeNotifier)  →  screens / widgets
 La barre de navigation (`NavigationBar` / `NavigationRail`) est rendue
 persistante grâce à une `StatefulShellRoute.indexedStack`.
 
+### Les 6 écrans (tous implémentés)
+
+| Écran | Fichier | Rôle |
+| --- | --- | --- |
+| Accueil | `lib/screens/home_screen.dart` | Tableau de bord, bannière, statistiques, recettes populaires, accès par catégorie |
+| Liste | `lib/screens/recipes_screen.dart` | Recherche texte + filtrage par catégorie, grille responsive |
+| Détail | `lib/screens/recipe_detail_screen.dart` | Fiche recette (ingrédients, étapes), reçoit l'id par la route `/recipe/:id` |
+| **Formulaire** | **`lib/screens/add_recipe_screen.dart`** | **Création d'une recette via un formulaire validé** |
+| Favoris | `lib/screens/favorites_screen.dart` | Recettes marquées favorites (état `FavoritesProvider`) |
+| Réglages | `lib/screens/settings_screen.dart` | Thème clair/sombre/système, à propos |
+
+### Écran de formulaire — `AddRecipeScreen` (validation)
+
+Accessible via le bouton flottant « Ajouter » de l'accueil et l'icône `+` de la
+liste, à la route `/add`. C'est un `StatefulWidget` contenant un `Form` dont
+**chaque champ est validé** (le formulaire compte **8 champs validés**, bien
+au-delà des 3 requis) :
+
+| Champ (`ValueKey`) | Règle de validation |
+| --- | --- |
+| `field_name` (nom) | requis, ≥ 2 caractères |
+| `field_country` (pays/région) | requis, ≥ 2 caractères |
+| `field_description` | requis, ≥ 15 caractères |
+| `field_ingredients` | ≥ 2 lignes non vides (un ingrédient par ligne) |
+| `field_steps` | ≥ 2 lignes non vides (une étape par ligne) |
+| `field_prep` (préparation, min) | entier valide ≥ 0 |
+| `field_cook` (cuisson, min) | entier valide ≥ 0 |
+| `field_servings` (personnes) | entier valide ≥ 0 |
+
+Comportement :
+- à la soumission, `_formKey.currentState!.validate()` vérifie tous les champs ;
+- en cas d'erreur, le formulaire affiche les messages sous chaque champ invalide
+  et un `SnackBar` « Veuillez corriger les champs en rouge » ;
+- si tout est valide, `RecipesProvider.add(...)` crée la recette (id généré
+  `user-<timestamp>`) puis l'application navigue vers son écran de détail.
+
+Ce comportement est vérifié par les tests
+`test/screens/add_recipe_screen_test.dart` (erreurs de validation + création
+réussie) et par le test d'intégration `test/widget_test.dart`
+(`add recipe form creates a recipe and opens its detail`).
+
 ---
 
 ##  Captures d'écran
@@ -185,6 +226,13 @@ local, exécutez `dart format lib test` puis `flutter analyze` avant de pousser.
 
 ##  Démonstration des exigences techniques
 
+- **≥ 4 écrans distincts** : **6 écrans** implémentés et opérationnels
+  (Accueil, Liste, Détail, **Formulaire (`AddRecipeScreen`)**, Favoris,
+  Réglages) — voir le tableau « Les 6 écrans » plus haut.
+- **Formulaire avec validation (≥ 3 champs)** : `AddRecipeScreen`
+  (`lib/screens/add_recipe_screen.dart`) — **8 champs validés** (nom, pays,
+  description, ingrédients, étapes, préparation, cuisson, personnes) avec
+  messages d'erreur et création effective de la recette.
 - **8+ widgets** : `ListView`, `GridView`, `Stack`, `Card`, `Form`,
   `TextFormField`, `Chip`, `FilterChip`, `CircleAvatar`, `NavigationBar`,
   `NavigationRail`, `SliverAppBar`/`CustomScrollView`...
