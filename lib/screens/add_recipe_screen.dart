@@ -95,6 +95,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
               ),
               const SizedBox(height: 16),
               TextFormField(
+                key: const ValueKey('field_name'),
                 controller: _nameController,
                 decoration: const InputDecoration(
                   labelText: 'Nom de la recette *',
@@ -107,6 +108,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
               ),
               const SizedBox(height: 16),
               TextFormField(
+                key: const ValueKey('field_country'),
                 controller: _countryController,
                 decoration: const InputDecoration(
                   labelText: 'Pays ou région *',
@@ -141,6 +143,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
               ),
               const SizedBox(height: 16),
               TextFormField(
+                key: const ValueKey('field_description'),
                 controller: _descriptionController,
                 decoration: const InputDecoration(
                   labelText: 'Description *',
@@ -154,6 +157,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
               ),
               const SizedBox(height: 16),
               TextFormField(
+                key: const ValueKey('field_ingredients'),
                 controller: _ingredientsController,
                 decoration: const InputDecoration(
                   labelText: 'Ingrédients *',
@@ -174,6 +178,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
               ),
               const SizedBox(height: 16),
               TextFormField(
+                key: const ValueKey('field_steps'),
                 controller: _stepsController,
                 decoration: const InputDecoration(
                   labelText: 'Étapes *',
@@ -197,6 +202,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                 children: [
                   Expanded(
                     child: _NumberField(
+                      key: const ValueKey('field_prep'),
                       controller: _prepTimeController,
                       label: 'Prép. (min) *',
                       icon: Icons.access_time_rounded,
@@ -205,6 +211,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: _NumberField(
+                      key: const ValueKey('field_cook'),
                       controller: _cookTimeController,
                       label: 'Cuisson (min) *',
                       icon: Icons.local_fire_department_rounded,
@@ -213,6 +220,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: _NumberField(
+                      key: const ValueKey('field_servings'),
                       controller: _servingsController,
                       label: 'Pers. *',
                       icon: Icons.people_alt_outlined,
@@ -239,6 +247,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
               ),
               const SizedBox(height: 16),
               FilledButton.icon(
+                key: const ValueKey('submit_recipe'),
                 onPressed: _submit,
                 icon: const Icon(Icons.check_rounded),
                 label: const Text('Publier la recette'),
@@ -507,7 +516,13 @@ class _CategoryPicker extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(value),
+            Flexible(
+              child: Text(
+                value,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+              ),
+            ),
             Icon(
               Icons.arrow_drop_down_rounded,
               color: theme.colorScheme.onSurfaceVariant,
@@ -521,6 +536,7 @@ class _CategoryPicker extends StatelessWidget {
 
 class _NumberField extends StatelessWidget {
   const _NumberField({
+    super.key,
     required this.controller,
     required this.label,
     required this.icon,
@@ -533,6 +549,7 @@ class _NumberField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      key: key,
       controller: controller,
       decoration: InputDecoration(
         labelText: label,

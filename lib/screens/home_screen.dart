@@ -112,7 +112,7 @@ class HomeScreen extends StatelessWidget {
                 maxCrossAxisExtent: 220,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                childAspectRatio: 1.4,
+                childAspectRatio: 1.1,
               ),
               delegate: SliverChildBuilderDelegate(
                 (context, index) => _CategoryTile(
@@ -267,18 +267,23 @@ class _CategoryTile extends StatelessWidget {
           '${AppRoute.recipes}?cat=${category.name}',
         ),
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(10),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Text(category.emoji, style: const TextStyle(fontSize: 32)),
-              const SizedBox(height: 6),
-              Text(
-                category.label,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
+              Text(category.emoji, style: const TextStyle(fontSize: 26)),
+              const SizedBox(height: 4),
+              Flexible(
+                child: Text(
+                  category.label,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                textAlign: TextAlign.center,
               ),
               Text(
                 '$count recette${count > 1 ? 's' : ''}',

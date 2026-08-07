@@ -113,9 +113,26 @@ Mobile (Android, iOS), Web, Desktop (Windows, macOS, Linux).
 
 ### Tests & analyse
 ```bash
-flutter test          # Tests unitaires & widget
+flutter test          # 77 tests (unitaires, widgets et intégration)
 flutter analyze       # Analyse statique (0 problème attendu)
 ```
+
+Le projet est couvert par une suite de tests organisée par couche, ce qui
+vérifie la logique métier comme le rendu de l'interface :
+
+| Dossier de tests | Périmètre |
+| --- | --- |
+| `test/models/` | Modèle `Recipe` : getters, `copyWith`, enums. |
+| `test/data/` | `RecipeRepository` : `all`, `byId`, `search`, `countries`. |
+| `test/providers/` | `ThemeProvider`, `FavoritesProvider`, `RecipesProvider` : état, notifications, ajout/filtrage. |
+| `test/widgets/` | `RecipeCard`, `SearchFilterBar`, `EmptyState`, `SectionHeader`, `StatCard`, `FavoriteToggle`. |
+| `test/screens/` | `HomeScreen`, `RecipesScreen` (recherche/filtre), `RecipeDetailScreen`, `AddRecipeScreen` (validation), `FavoritesScreen`. |
+| `test/widget_test.dart` | Intégration de bout en bout : navigation par GoRouter, ouverture d'un détail, soumission du formulaire d'ajout. |
+
+La couverture fonctionnelle inclut notamment la **validation du formulaire**
+(champs vides -> messages d'erreur, formulaire valide -> création + navigation
+vers le détail), le **filtrage par catégorie et par recherche**, la gestion
+des **favoris** et la **navigation** entre les écrans via la barre/le rail.
 
 ---
 
