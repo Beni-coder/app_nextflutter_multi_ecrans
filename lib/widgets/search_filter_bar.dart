@@ -79,9 +79,7 @@ class _SearchFilterBarState extends State<SearchFilterBar> {
                     icon: const Icon(Icons.clear_rounded),
                     onPressed: () => widget.onChanged(''),
                   ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(28),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(28)),
             filled: true,
           ),
         ),
@@ -150,9 +148,7 @@ class _CategoryChip extends StatelessWidget {
       selectedColor: theme.colorScheme.primary,
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       visualDensity: VisualDensity.compact,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     );
   }
 }

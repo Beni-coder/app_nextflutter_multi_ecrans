@@ -32,10 +32,7 @@ class RecipeDetailScreen extends StatelessWidget {
               children: [
                 const Text('🍽️', style: TextStyle(fontSize: 64)),
                 const SizedBox(height: 12),
-                Text(
-                  'Recette introuvable',
-                  style: theme.textTheme.titleLarge,
-                ),
+                Text('Recette introuvable', style: theme.textTheme.titleLarge),
                 const SizedBox(height: 24),
                 FilledButton(
                   onPressed: () => context.go(AppRoute.recipes),
@@ -59,9 +56,7 @@ class RecipeDetailScreen extends StatelessWidget {
               icon: const Icon(Icons.arrow_back_rounded),
               onPressed: () => context.pop(),
             ),
-            actions: [
-              FavoriteToggle(recipeId: recipe.id, compact: true),
-            ],
+            actions: [FavoriteToggle(recipeId: recipe.id, compact: true)],
             flexibleSpace: FlexibleSpaceBar(
               background: _DetailBanner(recipe: recipe),
             ),
@@ -84,9 +79,7 @@ class RecipeDetailScreen extends StatelessWidget {
                       icon: Icons.info_outline_rounded,
                       child: Text(
                         recipe.description,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          height: 1.5,
-                        ),
+                        style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
                       ),
                     ),
                     const SizedBox(height: 20),
@@ -153,10 +146,7 @@ class _DetailBanner extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const SizedBox(height: kToolbarHeight),
-              Text(
-                recipe.emoji,
-                style: const TextStyle(fontSize: 80),
-              ),
+              Text(recipe.emoji, style: const TextStyle(fontSize: 80)),
             ],
           ),
         ),
@@ -179,10 +169,7 @@ class _Header extends StatelessWidget {
         Row(
           children: [
             Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 10,
-                vertical: 4,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
                 color: theme.colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(20),
@@ -216,11 +203,7 @@ class _Header extends StatelessWidget {
             Text(recipe.country, style: theme.textTheme.titleMedium),
             if (recipe.isVegetarian) ...[
               const SizedBox(width: 12),
-              Icon(
-                Icons.eco_rounded,
-                size: 16,
-                color: Colors.green,
-              ),
+              Icon(Icons.eco_rounded, size: 16, color: Colors.green),
               const SizedBox(width: 4),
               Text(
                 'Végétarien',

@@ -7,8 +7,9 @@ import '../helpers/test_recipes.dart';
 
 void main() {
   group('RecipeCard', () {
-    testWidgets('renders name, country, time, servings and rating',
-        (tester) async {
+    testWidgets('renders name, country, time, servings and rating', (
+      tester,
+    ) async {
       await pumpWidget(tester, RecipeCard(recipe: sampleRecipe));
 
       expect(find.text('Test Mafé'), findsOneWidget);
@@ -39,10 +40,7 @@ void main() {
     testWidgets('renders a trailing widget when provided', (tester) async {
       await pumpWidget(
         tester,
-        RecipeCard(
-          recipe: sampleRecipe,
-          trailing: const Icon(Icons.bookmark),
-        ),
+        RecipeCard(recipe: sampleRecipe, trailing: const Icon(Icons.bookmark)),
       );
 
       expect(find.byIcon(Icons.bookmark), findsOneWidget);

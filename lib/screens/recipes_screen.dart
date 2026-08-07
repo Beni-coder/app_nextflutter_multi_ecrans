@@ -91,9 +91,8 @@ class _RecipesScreenState extends State<RecipesScreen> {
                 delegate: SliverChildBuilderDelegate(
                   (context, index) => RecipeCard(
                     recipe: results[index],
-                    onTap: () => context.push(
-                      AppRoute.recipe(results[index].id),
-                    ),
+                    onTap: () =>
+                        context.push(AppRoute.recipe(results[index].id)),
                   ),
                   childCount: results.length,
                 ),

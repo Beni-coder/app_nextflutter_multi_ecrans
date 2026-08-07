@@ -12,9 +12,7 @@ Widget _harness(
   List<SingleChildWidget> providers, {
   required bool asScreen,
 }) {
-  final app = MaterialApp(
-    home: asScreen ? child : Scaffold(body: child),
-  );
+  final app = MaterialApp(home: asScreen ? child : Scaffold(body: child));
   if (providers.isEmpty) return app;
   return MultiProvider(providers: providers, child: app);
 }

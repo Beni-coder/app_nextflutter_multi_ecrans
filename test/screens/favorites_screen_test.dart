@@ -7,8 +7,9 @@ import '../helpers/pump_test_app.dart';
 
 void main() {
   group('FavoritesScreen', () {
-    testWidgets('shows the empty state when there are no favorites',
-        (tester) async {
+    testWidgets('shows the empty state when there are no favorites', (
+      tester,
+    ) async {
       await pumpScreen(
         tester,
         const FavoritesScreen(),
@@ -30,8 +31,9 @@ void main() {
       expect(find.text('Bissap'), findsOneWidget);
     });
 
-    testWidgets('removes a recipe from the list when unfavorited',
-        (tester) async {
+    testWidgets('removes a recipe from the list when unfavorited', (
+      tester,
+    ) async {
       final favorites = FavoritesProvider()..toggle('yassa-poulet');
 
       await pumpScreen(

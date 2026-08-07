@@ -85,9 +85,7 @@ class HomeScreen extends StatelessWidget {
                     width: 240,
                     child: RecipeCard(
                       recipe: recipe,
-                      onTap: () => context.push(
-                        AppRoute.recipe(recipe.id),
-                      ),
+                      onTap: () => context.push(AppRoute.recipe(recipe.id)),
                     ),
                   );
                 },
@@ -136,8 +134,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   List<Recipe> _topRated(List<Recipe> recipes) {
-    final sorted = [...recipes]
-      ..sort((a, b) => b.rating.compareTo(a.rating));
+    final sorted = [...recipes]..sort((a, b) => b.rating.compareTo(a.rating));
     return sorted.take(6).toList();
   }
 }
@@ -158,10 +155,7 @@ class _HeroBanner extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                theme.colorScheme.primary,
-                theme.colorScheme.tertiary,
-              ],
+              colors: [theme.colorScheme.primary, theme.colorScheme.tertiary],
             ),
           ),
         ),
@@ -263,9 +257,7 @@ class _CategoryTile extends StatelessWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => context.go(
-          '${AppRoute.recipes}?cat=${category.name}',
-        ),
+        onTap: () => context.go('${AppRoute.recipes}?cat=${category.name}'),
         child: Padding(
           padding: const EdgeInsets.all(10),
           child: Column(

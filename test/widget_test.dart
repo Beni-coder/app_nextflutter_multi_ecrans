@@ -7,7 +7,10 @@ import 'package:flutter_test/flutter_test.dart';
 /// End-to-end integration tests that exercise the real application (GoRouter
 /// + providers) on a phone-sized surface.
 void main() {
-  Future<void> bootApp(WidgetTester tester, {Size size = const Size(420, 900)}) async {
+  Future<void> bootApp(
+    WidgetTester tester, {
+    Size size = const Size(420, 900),
+  }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -17,8 +20,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('bottom navigation switches between the main tabs',
-      (tester) async {
+  testWidgets('bottom navigation switches between the main tabs', (
+    tester,
+  ) async {
     await bootApp(tester);
 
     expect(find.text('Bienvenue !'), findsOneWidget);
@@ -44,8 +48,9 @@ void main() {
     expect(find.text('Bienvenue !'), findsOneWidget);
   });
 
-  testWidgets('tapping a recipe opens its detail and can go back',
-      (tester) async {
+  testWidgets('tapping a recipe opens its detail and can go back', (
+    tester,
+  ) async {
     await bootApp(tester);
 
     await tester.tap(find.byType(RecipeCard).first);
@@ -60,8 +65,9 @@ void main() {
     expect(find.text('Bienvenue !'), findsOneWidget);
   });
 
-  testWidgets('add recipe form creates a recipe and opens its detail',
-      (tester) async {
+  testWidgets('add recipe form creates a recipe and opens its detail', (
+    tester,
+  ) async {
     await bootApp(tester);
 
     await tester.tap(find.text('Ajouter'));

@@ -7,8 +7,22 @@ import '../providers/recipes_provider.dart';
 import '../router/app_router.dart';
 
 const _emojiChoices = [
-  '🍴', '🍚', '🍗', '🐟', '🥜', '🌶️', '🍲', '🍛',
-  '🥗', '🍰', '🍪', '🥤', '🌺', '🍌', '🥣', '🟤',
+  '🍴',
+  '🍚',
+  '🍗',
+  '🐟',
+  '🥜',
+  '🌶️',
+  '🍲',
+  '🍛',
+  '🥗',
+  '🍰',
+  '🍪',
+  '🥤',
+  '🌺',
+  '🍌',
+  '🥣',
+  '🟤',
 ];
 
 const _colorChoices = [
@@ -76,9 +90,7 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Proposer une recette'),
-      ),
+      appBar: AppBar(title: const Text('Proposer une recette')),
       body: Form(
         key: _formKey,
         child: SingleChildScrollView(
@@ -336,28 +348,26 @@ class _AddRecipeScreenState extends State<AddRecipeScreen> {
         curve: Curves.easeOut,
       );
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Veuillez corriger les champs en rouge.'),
-        ),
+        const SnackBar(content: Text('Veuillez corriger les champs en rouge.')),
       );
       return;
     }
 
     final recipe = context.read<RecipesProvider>().add(
-          name: _nameController.text.trim(),
-          country: _countryController.text.trim(),
-          category: _category,
-          description: _descriptionController.text.trim(),
-          ingredients: _splitLines(_ingredientsController.text),
-          steps: _splitLines(_stepsController.text),
-          prepTimeMinutes: int.parse(_prepTimeController.text),
-          cookTimeMinutes: int.parse(_cookTimeController.text),
-          servings: int.parse(_servingsController.text),
-          difficulty: _difficulty,
-          emoji: _emoji,
-          colorValue: _color.toARGB32(),
-          isVegetarian: _isVegetarian,
-        );
+      name: _nameController.text.trim(),
+      country: _countryController.text.trim(),
+      category: _category,
+      description: _descriptionController.text.trim(),
+      ingredients: _splitLines(_ingredientsController.text),
+      steps: _splitLines(_stepsController.text),
+      prepTimeMinutes: int.parse(_prepTimeController.text),
+      cookTimeMinutes: int.parse(_cookTimeController.text),
+      servings: int.parse(_servingsController.text),
+      difficulty: _difficulty,
+      emoji: _emoji,
+      colorValue: _color.toARGB32(),
+      isVegetarian: _isVegetarian,
+    );
 
     messenger.showSnackBar(
       const SnackBar(content: Text('Recette publiée avec succès !')),
@@ -471,8 +481,9 @@ class _AppearancePicker extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: color == c
                             ? Border.all(
-                                color: theme.colorScheme.onSurface
-                                    .withValues(alpha: 0.6),
+                                color: theme.colorScheme.onSurface.withValues(
+                                  alpha: 0.6,
+                                ),
                                 width: 3,
                               )
                             : null,
@@ -517,11 +528,7 @@ class _CategoryPicker extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Flexible(
-              child: Text(
-                value,
-                overflow: TextOverflow.ellipsis,
-                maxLines: 1,
-              ),
+              child: Text(value, overflow: TextOverflow.ellipsis, maxLines: 1),
             ),
             Icon(
               Icons.arrow_drop_down_rounded,

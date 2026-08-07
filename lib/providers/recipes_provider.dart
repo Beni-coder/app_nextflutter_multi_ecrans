@@ -8,9 +8,17 @@ import '../models/recipe.dart';
 /// added by the user at runtime through the form.
 ///
 /// This is the single source of truth consumed by the list, the detail and
-/// the home screens, keeping the data layer separate from the widgets.
+/// the home screens, keeping the data layer separate from the widgets. It
+/// depends only on the [RecipeRepository] abstraction, never on a concrete
+/// implementation.
 class RecipesProvider extends ChangeNotifier {
-  final List<Recipe> _recipes = RecipeRepository.all();
+  RecipesProvider({RecipeRepository? repository})
+    : repository = repository ?? const InMemoryRecipeRepository() {
+    _recipes.addAll(this.repository.all());
+  }
+
+  final RecipeRepository repository;
+  final List<Recipe> _recipes = [];
 
   List<Recipe> get recipes => List.unmodifiable(_recipes);
 
@@ -21,18 +29,15 @@ class RecipesProvider extends ChangeNotifier {
     return null;
   }
 
-  List<Recipe> search({
-    required String query,
-    RecipeCategory? category,
-  }) {
+  List<Recipe> search({required String query, RecipeCategory? category}) {
     final normalized = query.trim().toLowerCase();
     return _recipes.where((recipe) {
-      final matchesQuery = normalized.isEmpty ||
+      final matchesQuery =
+          normalized.isEmpty ||
           recipe.name.toLowerCase().contains(normalized) ||
           recipe.country.toLowerCase().contains(normalized) ||
           recipe.category.label.toLowerCase().contains(normalized);
-      final matchesCategory =
-          category == null || recipe.category == category;
+      final matchesCategory = category == null || recipe.category == category;
       return matchesQuery && matchesCategory;
     }).toList();
   }

@@ -46,12 +46,15 @@ void main() {
       expect(names, ['Bissap', 'Yassa Poulet']);
     });
 
-    test('favorite ids with no matching recipe are filtered out of recipes', () {
-      final provider = FavoritesProvider()..toggle('unknown-id');
+    test(
+      'favorite ids with no matching recipe are filtered out of recipes',
+      () {
+        final provider = FavoritesProvider()..toggle('unknown-id');
 
-      expect(provider.favoriteIds, ['unknown-id']);
-      expect(provider.recipes, isEmpty);
-    });
+        expect(provider.favoriteIds, ['unknown-id']);
+        expect(provider.recipes, isEmpty);
+      },
+    );
 
     test('favoriteIds is unmodifiable', () {
       final provider = FavoritesProvider()..toggle('bissap');

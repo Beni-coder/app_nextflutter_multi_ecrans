@@ -9,7 +9,9 @@ import '../helpers/pump_test_app.dart';
 
 void main() {
   group('RecipesScreen', () {
-    testWidgets('shows the full catalogue count with no filter', (tester) async {
+    testWidgets('shows the full catalogue count with no filter', (
+      tester,
+    ) async {
       await pumpScreen(
         tester,
         const RecipesScreen(),
@@ -20,8 +22,9 @@ void main() {
       expect(find.text('16 recettes'), findsOneWidget);
     });
 
-    testWidgets('displays the empty state for an unmatched search',
-        (tester) async {
+    testWidgets('displays the empty state for an unmatched search', (
+      tester,
+    ) async {
       await pumpScreen(
         tester,
         const RecipesScreen(),

@@ -35,9 +35,8 @@ GoRouter buildAppRouter() {
       GoRoute(
         path: '/recipe/:id',
         name: 'recipe',
-        builder: (context, state) => RecipeDetailScreen(
-          recipeId: state.pathParameters['id']!,
-        ),
+        builder: (context, state) =>
+            RecipeDetailScreen(recipeId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: AppRoute.addRecipe,
@@ -96,9 +95,7 @@ GoRouter buildAppRouter() {
     ],
     errorBuilder: (context, state) => Scaffold(
       appBar: AppBar(title: const Text('Page introuvable')),
-      body: Center(
-        child: Text(state.error?.toString() ?? 'Route inconnue.'),
-      ),
+      body: Center(child: Text(state.error?.toString() ?? 'Route inconnue.')),
     ),
   );
 }
@@ -120,12 +117,24 @@ class AppShell extends StatelessWidget {
 
   static const _destinations = [
     (NavBranch.home, 'Accueil', Icons.home_rounded, Icons.home_outlined),
-    (NavBranch.recipes, 'Recettes', Icons.restaurant_menu_rounded,
-        Icons.restaurant_menu_outlined),
-    (NavBranch.favorites, 'Favoris', Icons.favorite_rounded,
-        Icons.favorite_border_rounded),
-    (NavBranch.settings, 'Réglages', Icons.settings_rounded,
-        Icons.settings_outlined),
+    (
+      NavBranch.recipes,
+      'Recettes',
+      Icons.restaurant_menu_rounded,
+      Icons.restaurant_menu_outlined,
+    ),
+    (
+      NavBranch.favorites,
+      'Favoris',
+      Icons.favorite_rounded,
+      Icons.favorite_border_rounded,
+    ),
+    (
+      NavBranch.settings,
+      'Réglages',
+      Icons.settings_rounded,
+      Icons.settings_outlined,
+    ),
   ];
 
   @override

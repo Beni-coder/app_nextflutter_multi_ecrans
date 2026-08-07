@@ -7,13 +7,18 @@ void main() {
   group('RecipesProvider', () {
     test('is seeded with the whole built-in catalogue', () {
       final provider = RecipesProvider();
-      expect(provider.recipes.length, RecipeRepository.all().length);
+      expect(
+        provider.recipes.length,
+        const InMemoryRecipeRepository().all().length,
+      );
     });
 
     test('recipes getter is unmodifiable', () {
       final provider = RecipesProvider();
-      expect(() => provider.recipes.add(provider.recipes.first),
-          throwsUnsupportedError);
+      expect(
+        () => provider.recipes.add(provider.recipes.first),
+        throwsUnsupportedError,
+      );
     });
 
     test('byId finds a known recipe and returns null otherwise', () {
@@ -24,11 +29,15 @@ void main() {
 
     test('search filters by query and category', () {
       final provider = RecipesProvider();
-      final boissons =
-          provider.search(query: '', category: RecipeCategory.boisson);
+      final boissons = provider.search(
+        query: '',
+        category: RecipeCategory.boisson,
+      );
       expect(boissons, isNotEmpty);
-      expect(boissons.every((r) => r.category == RecipeCategory.boisson),
-          isTrue);
+      expect(
+        boissons.every((r) => r.category == RecipeCategory.boisson),
+        isTrue,
+      );
 
       final thiieb = provider.search(query: 'thiéb', category: null);
       expect(thiieb, hasLength(1));
@@ -80,10 +89,7 @@ void main() {
           colorValue: 0xFF000000,
         );
 
-        final results = provider.search(
-          query: 'très spécial',
-          category: null,
-        );
+        final results = provider.search(query: 'très spécial', category: null);
         expect(results.single.id, added.id);
       });
 

@@ -12,18 +12,14 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Réglages'),
-      ),
+      appBar: AppBar(title: const Text('Réglages')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           _SectionCard(
             title: 'Apparence',
             icon: Icons.palette_outlined,
-            children: [
-              const _ThemeSelector(),
-            ],
+            children: [const _ThemeSelector()],
           ),
           const SizedBox(height: 16),
           _SectionCard(

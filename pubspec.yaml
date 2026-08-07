@@ -1,5 +1,5 @@
 name: app_multi_ecrans_avec_navigation
-description: "A new Flutter project."
+description: "Saveurs d'Afrique — application Flutter multi-ecrans sur le theme des recettes africaines (navigation GoRouter, theme clair/sombre, recherche, formulaire valide et design responsive)."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

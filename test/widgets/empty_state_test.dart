@@ -41,15 +41,12 @@ void main() {
       expect(taps, 1);
     });
 
-    testWidgets('hides the action when no callback is provided',
-        (tester) async {
+    testWidgets('hides the action when no callback is provided', (
+      tester,
+    ) async {
       await pumpWidget(
         tester,
-        const EmptyState(
-          emoji: '📭',
-          title: 'Vide',
-          message: 'Rien ici.',
-        ),
+        const EmptyState(emoji: '📭', title: 'Vide', message: 'Rien ici.'),
       );
 
       expect(find.byIcon(Icons.refresh_rounded), findsNothing);

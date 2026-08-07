@@ -129,10 +129,7 @@ class _RecipeBanner extends StatelessWidget {
             ),
           ),
           child: Center(
-            child: Text(
-              recipe.emoji,
-              style: const TextStyle(fontSize: 48),
-            ),
+            child: Text(recipe.emoji, style: const TextStyle(fontSize: 48)),
           ),
         ),
         Positioned(

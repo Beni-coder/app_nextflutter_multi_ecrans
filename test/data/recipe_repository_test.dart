@@ -3,13 +3,15 @@ import 'package:app_multi_ecrans_avec_navigation/models/recipe.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group('RecipeRepository.all', () {
+  const repository = InMemoryRecipeRepository();
+
+  group('InMemoryRecipeRepository.all', () {
     test('returns a non-empty catalogue', () {
-      expect(RecipeRepository.all(), isNotEmpty);
+      expect(repository.all(), isNotEmpty);
     });
 
     test('returns recipes sorted alphabetically by name', () {
-      final recipes = RecipeRepository.all();
+      final recipes = repository.all();
       for (var i = 1; i < recipes.length; i++) {
         final prev = recipes[i - 1].name.toLowerCase();
         final current = recipes[i].name.toLowerCase();
@@ -18,69 +20,74 @@ void main() {
     });
 
     test('returns a copy: mutating it does not affect later calls', () {
-      final first = RecipeRepository.all();
+      final first = repository.all();
       final lengthBefore = first.length;
       first.clear();
-      final second = RecipeRepository.all();
-      expect(second.length, lengthBefore,
-          reason: 'The internal catalogue must not be mutated.');
+      final second = repository.all();
+      expect(
+        second.length,
+        lengthBefore,
+        reason: 'The internal catalogue must not be mutated.',
+      );
     });
   });
 
-  group('RecipeRepository.byId', () {
+  group('InMemoryRecipeRepository.byId', () {
     test('finds a known recipe by id', () {
-      final recipe = RecipeRepository.byId('bissap');
+      final recipe = repository.byId('bissap');
       expect(recipe, isNotNull);
       expect(recipe!.name, 'Bissap');
       expect(recipe.country, 'Sénégal');
     });
 
     test('returns null for an unknown id', () {
-      expect(RecipeRepository.byId('does-not-exist'), isNull);
+      expect(repository.byId('does-not-exist'), isNull);
     });
   });
 
-  group('RecipeRepository.search', () {
+  group('InMemoryRecipeRepository.search', () {
     test('empty query returns the whole catalogue', () {
       expect(
-        RecipeRepository.search(query: '', category: null).length,
-        RecipeRepository.all().length,
+        repository.search(query: '', category: null).length,
+        repository.all().length,
       );
     });
 
     test('query matches the name (case-insensitive)', () {
-      final results = RecipeRepository.search(query: 'thiéb', category: null);
+      final results = repository.search(query: 'thiéb', category: null);
       expect(results, hasLength(1));
       expect(results.single.name, 'Thiéboudiène');
     });
 
     test('query matches the country', () {
-      final results =
-          RecipeRepository.search(query: 'sénégal', category: null);
+      final results = repository.search(query: 'sénégal', category: null);
       expect(results, isNotEmpty);
       expect(results.every((r) => r.country == 'Sénégal'), isTrue);
     });
 
     test('query matches the category label', () {
-      final results =
-          RecipeRepository.search(query: 'boisson', category: null);
+      final results = repository.search(query: 'boisson', category: null);
       expect(results, isNotEmpty);
-      expect(results.every((r) => r.category == RecipeCategory.boisson),
-          isTrue);
+      expect(
+        results.every((r) => r.category == RecipeCategory.boisson),
+        isTrue,
+      );
     });
 
     test('category filter restricts the results', () {
-      final results = RecipeRepository.search(
+      final results = repository.search(
         query: '',
         category: RecipeCategory.dessert,
       );
       expect(results, isNotEmpty);
-      expect(results.every((r) => r.category == RecipeCategory.dessert),
-          isTrue);
+      expect(
+        results.every((r) => r.category == RecipeCategory.dessert),
+        isTrue,
+      );
     });
 
     test('combined query and category filter', () {
-      final results = RecipeRepository.search(
+      final results = repository.search(
         query: 'bissap',
         category: RecipeCategory.boisson,
       );
@@ -89,36 +96,65 @@ void main() {
     });
 
     test('query that matches nothing returns an empty list', () {
-      final results =
-          RecipeRepository.search(query: 'zzzzzintrouvable', category: null);
+      final results = repository.search(
+        query: 'zzzzzintrouvable',
+        category: null,
+      );
       expect(results, isEmpty);
     });
 
     test('whitespace-only query behaves like an empty query', () {
       expect(
-        RecipeRepository.search(query: '   ', category: null).length,
-        RecipeRepository.all().length,
+        repository.search(query: '   ', category: null).length,
+        repository.all().length,
       );
     });
   });
 
-  group('RecipeRepository.countries', () {
+  group('InMemoryRecipeRepository.countries', () {
     test('returns sorted, distinct, non-empty list of countries', () {
-      final countries = RecipeRepository.countries();
+      final countries = repository.countries();
       expect(countries, isNotEmpty);
-      expect(countries.toSet().length, countries.length,
-          reason: 'countries must be distinct');
+      expect(
+        countries.toSet().length,
+        countries.length,
+        reason: 'countries must be distinct',
+      );
       for (var i = 1; i < countries.length; i++) {
-        expect(
-          countries[i - 1].compareTo(countries[i]),
-          lessThanOrEqualTo(0),
-        );
+        expect(countries[i - 1].compareTo(countries[i]), lessThanOrEqualTo(0));
       }
     });
 
     test('contains known countries', () {
-      final countries = RecipeRepository.countries();
+      final countries = repository.countries();
       expect(countries, containsAll(['Sénégal', 'Mali', 'Cameroun']));
+    });
+  });
+
+  group('InMemoryRecipeRepository (custom seed)', () {
+    test('can be constructed from a custom list for tests', () {
+      const repo = InMemoryRecipeRepository([
+        Recipe(
+          id: 'x',
+          name: 'X',
+          country: 'Y',
+          category: RecipeCategory.platPrincipal,
+          description: 'd',
+          ingredients: [],
+          steps: [],
+          prepTimeMinutes: 1,
+          cookTimeMinutes: 1,
+          servings: 1,
+          difficulty: RecipeDifficulty.facile,
+          emoji: 'e',
+          colorValue: 0xFF000000,
+          rating: 0,
+        ),
+      ]);
+
+      expect(repo.all(), hasLength(1));
+      expect(repo.byId('x'), isNotNull);
+      expect(repo.countries(), ['Y']);
     });
   });
 }

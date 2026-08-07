@@ -19,8 +19,9 @@ class FavoriteToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Listen so the heart icon updates immediately when toggled elsewhere.
-    final isFavorite = context
-        .select<FavoritesProvider, bool>((p) => p.isFavorite(recipeId));
+    final isFavorite = context.select<FavoritesProvider, bool>(
+      (p) => p.isFavorite(recipeId),
+    );
 
     final icon = isFavorite
         ? Icons.favorite_rounded

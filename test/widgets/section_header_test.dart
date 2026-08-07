@@ -9,10 +9,7 @@ void main() {
     testWidgets('renders title and subtitle', (tester) async {
       await pumpWidget(
         tester,
-        const SectionHeader(
-          title: 'Populaires',
-          subtitle: 'Les mieux notées',
-        ),
+        const SectionHeader(title: 'Populaires', subtitle: 'Les mieux notées'),
       );
 
       expect(find.text('Populaires'), findsOneWidget);
@@ -37,12 +34,8 @@ void main() {
       expect(taps, 1);
     });
 
-    testWidgets('hides the action when no label is provided',
-        (tester) async {
-      await pumpWidget(
-        tester,
-        const SectionHeader(title: 'Titre'),
-      );
+    testWidgets('hides the action when no label is provided', (tester) async {
+      await pumpWidget(tester, const SectionHeader(title: 'Titre'));
 
       expect(find.byType(TextButton), findsNothing);
     });

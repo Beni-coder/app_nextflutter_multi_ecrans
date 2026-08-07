@@ -18,15 +18,12 @@ class FavoritesScreen extends StatelessWidget {
     final favorites = context.watch<FavoritesProvider>().recipes;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Favoris'),
-      ),
+      appBar: AppBar(title: const Text('Favoris')),
       body: favorites.isEmpty
           ? EmptyState(
               emoji: '❤️',
               title: 'Aucun favori pour l\'instant',
-              message:
-                  'Touchez le cœur sur une recette pour la retrouver ici.',
+              message: 'Touchez le cœur sur une recette pour la retrouver ici.',
               actionLabel: 'Parcourir les recettes',
               onAction: () => context.go(AppRoute.recipes),
             )
@@ -46,8 +43,9 @@ class FavoritesScreen extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                   sliver: SliverGrid(
                     gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                      maxCrossAxisExtent:
-                          Responsive.isTablet(context) ? 320 : 600,
+                      maxCrossAxisExtent: Responsive.isTablet(context)
+                          ? 320
+                          : 600,
                       mainAxisSpacing: 12,
                       crossAxisSpacing: 12,
                       childAspectRatio: 0.82,
@@ -55,9 +53,8 @@ class FavoritesScreen extends StatelessWidget {
                     delegate: SliverChildBuilderDelegate(
                       (context, index) => RecipeCard(
                         recipe: favorites[index],
-                        onTap: () => context.push(
-                          AppRoute.recipe(favorites[index].id),
-                        ),
+                        onTap: () =>
+                            context.push(AppRoute.recipe(favorites[index].id)),
                       ),
                       childCount: favorites.length,
                     ),

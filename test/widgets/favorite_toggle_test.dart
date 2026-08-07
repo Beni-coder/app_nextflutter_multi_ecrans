@@ -41,8 +41,7 @@ void main() {
       expect(find.text('Ajouté aux favoris'), findsOneWidget);
     });
 
-    testWidgets('non-compact toggle renders a labelled button',
-        (tester) async {
+    testWidgets('non-compact toggle renders a labelled button', (tester) async {
       await pumpWidget(
         tester,
         const FavoriteToggle(recipeId: 'bissap'),

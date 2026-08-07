@@ -1,10 +1,23 @@
-#  Saveurs d'Afrique — App multi-écrans avec navigation
+# Saveurs d'Afrique — App multi-écrans avec navigation
 
-Application Flutter multi-écrans autour des **recettes africaines**.
+[![CI](https://github.com/Beni-coder/app_nextflutter_multi_ecrans/actions/workflows/ci.yml/badge.svg)](https://github.com/Beni-coder/app_nextflutter_multi_ecrans/actions/workflows/ci.yml)
+[![Flutter](https://img.shields.io/badge/Flutter-3.32%2B-02569B?logo=flutter)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.12%2B-0175C2?logo=dart)](https://dart.dev)
+
+Application **Flutter multi-écrans** autour des **recettes africaines**, conçue
+pour valider la maîtrise des widgets, de la navigation déclarative
+([GoRouter](https://pub.dev/packages/go_router)), de la gestion d'état
+([Provider](https://pub.dev/packages/provider)) et du design responsive.
+
+L'application propose un catalogue de plats africains (Thiéboudiène, Mafé,
+Jollof Rice, Doro Wat, Couscous royal, etc.) que l'on peut rechercher,
+filtrer, consulter en détail, marquer comme favori et enrichir via un
+formulaire. Elle s'adapte au mobile comme à la tablette et propose un thème
+clair / sombre.
 
 ---
 
-##  Fonctionnalités
+## Fonctionnalités
 
 | Exigence | Implémentation |
 | --- | --- |
@@ -32,10 +45,10 @@ lib/
 ├── models/
 │   └── recipe.dart            # Modèle Recipe + enums (catégorie, difficulté)
 ├── data/
-│   └── recipe_repository.dart # Catalogue de recettes (source de données)
+│   └── recipe_repository.dart # Interface RecipeRepository + impl. en mémoire
 ├── providers/
 │   ├── theme_provider.dart    # ChangeNotifier pour le thème
-│   ├── favorites_provider.dart# Gestion des favoris
+│   ├── favorites_provider.dart# Gestion des favoris (dépend du repository)
 │   └── recipes_provider.dart  # Catalogue live + recherche + ajout
 ├── screens/
 │   ├── home_screen.dart
@@ -44,7 +57,7 @@ lib/
 │   ├── add_recipe_screen.dart # Formulaire validé
 │   ├── favorites_screen.dart
 │   └── settings_screen.dart
-└── widgets/                   # Widgets réutilisables
+└── widgets/                   # Widgets réutilisables (ne voient jamais la donnée)
     ├── recipe_card.dart
     ├── search_filter_bar.dart
     ├── section_header.dart
@@ -54,11 +67,29 @@ lib/
     └── responsive.dart
 ```
 
-### Flux de données
-- Les **données** vivent dans `data/recipe_repository.dart` et `providers/recipes_provider.dart`.
-- L'**état** (thème, favoris, catalogue live) est exposé via `provider` (`ChangeNotifier`).
-- Les **widgets** ne contiennent que de la présentation : ils reçoivent les données
-  par paramètre constructeur ou via `context.watch` / `context.select`.
+### Flux de données et séparation des couches
+
+Le projet suit une architecture en couches strictement séparées, où chaque
+couche ne dépend que de la précédente et jamais de l'UI :
+
+```
+data (RecipeRepository)  →  providers (ChangeNotifier)  →  screens / widgets (UI)
+   source de données            état applicatif              présentation pure
+```
+
+- **`data/`** expose un contrat abstrait `RecipeRepository` (méthodes `all`,
+  `byId`, `search`, `countries`) et son implémentation par défaut
+  `InMemoryRecipeRepository` (le catalogue de recettes). Définir la donnée
+  derrière une interface permet de la remplacer (API, base de données) sans
+  toucher au reste de l'application.
+- **`providers/`** (thème, favoris, catalogue) dépendent uniquement de
+  l'abstraction `RecipeRepository`, injectée par constructeur, et exposent
+  l'état via `ChangeNotifier`.
+- **`screens/`** et **`widgets/`** ne contiennent que de la présentation : ils
+  reçoivent les données par paramètre constructeur ou via
+  `context.watch` / `context.select`. **Aucun fichier de `widgets/` ou de
+  `screens/` n'importe la couche `data/`** — la donnée n'est jamais codée en
+  dur dans l'UI.
 
 ### Navigation (GoRouter)
 | Route nommée | Chemin | Écran |
@@ -113,8 +144,9 @@ Mobile (Android, iOS), Web, Desktop (Windows, macOS, Linux).
 
 ### Tests & analyse
 ```bash
-flutter test          # 77 tests (unitaires, widgets et intégration)
+flutter test          # 78 tests (unitaires, widgets et intégration)
 flutter analyze       # Analyse statique (0 problème attendu)
+dart format lib test  # Formatage du code
 ```
 
 Le projet est couvert par une suite de tests organisée par couche, ce qui
@@ -133,6 +165,21 @@ La couverture fonctionnelle inclut notamment la **validation du formulaire**
 (champs vides -> messages d'erreur, formulaire valide -> création + navigation
 vers le détail), le **filtrage par catégorie et par recherche**, la gestion
 des **favoris** et la **navigation** entre les écrans via la barre/le rail.
+
+---
+
+## Intégration continue (CI)
+
+Le dépôt inclut un workflow GitHub Actions (`.github/workflows/ci.yml`) qui
+s'exécute à chaque `push` / pull request sur `main`. Il effectue :
+
+1. `flutter pub get`
+2. `dart format --set-exit-if-changed lib test` (conformité du formatage)
+3. `flutter analyze`
+4. `flutter test`
+
+Le badge en haut du README reflète l'état de cette chaîne. En cas d'échec en
+local, exécutez `dart format lib test` puis `flutter analyze` avant de pousser.
 
 ---
 

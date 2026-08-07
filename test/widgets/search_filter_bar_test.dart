@@ -7,8 +7,7 @@ import '../helpers/pump_test_app.dart';
 
 void main() {
   group('SearchFilterBar', () {
-    testWidgets('renders the "Tous" chip and every category',
-        (tester) async {
+    testWidgets('renders the "Tous" chip and every category', (tester) async {
       await pumpWidget(
         tester,
         SearchFilterBar(
@@ -44,8 +43,9 @@ void main() {
       expect(captured, 'mafé');
     });
 
-    testWidgets('clear button resets the query through onChanged',
-        (tester) async {
+    testWidgets('clear button resets the query through onChanged', (
+      tester,
+    ) async {
       String? captured;
       await pumpWidget(
         tester,
@@ -102,8 +102,9 @@ void main() {
       expect(captured, RecipeCategory.platPrincipal);
     });
 
-    testWidgets('tapping the selected category again deselects it',
-        (tester) async {
+    testWidgets('tapping the selected category again deselects it', (
+      tester,
+    ) async {
       RecipeCategory? captured = RecipeCategory.boisson;
       await pumpWidget(
         tester,
