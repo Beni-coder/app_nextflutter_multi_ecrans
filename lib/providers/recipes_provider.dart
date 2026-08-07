@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../data/recipe_repository.dart';
@@ -78,21 +77,5 @@ class RecipesProvider extends ChangeNotifier {
     _recipes.add(recipe);
     notifyListeners();
     return recipe;
-  }
-}
-
-/// Used by the form to remember the emoji + color picked by the user.
-@immutable
-class RecipeAppearance {
-  const RecipeAppearance({required this.emoji, required this.colorValue});
-
-  final String emoji;
-  final int colorValue;
-
-  RecipeAppearance copyWith({String? emoji, int? colorValue}) {
-    return RecipeAppearance(
-      emoji: emoji ?? this.emoji,
-      colorValue: colorValue ?? this.colorValue,
-    );
   }
 }

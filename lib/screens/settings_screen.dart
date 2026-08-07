@@ -16,26 +16,26 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _SectionCard(
+          const _SectionCard(
             title: 'Apparence',
             icon: Icons.palette_outlined,
-            children: [const _ThemeSelector()],
+            children: [_ThemeSelector()],
           ),
           const SizedBox(height: 16),
-          _SectionCard(
+          const _SectionCard(
             title: 'À propos',
             icon: Icons.info_outline_rounded,
             children: [
               ListTile(
-                leading: const CircleAvatar(child: Text('🍲')),
-                title: const Text('Saveurs d\'Afrique'),
-                subtitle: const Text('Version 1.0.0'),
+                leading: CircleAvatar(child: Text('🍲')),
+                title: Text('Saveurs d\'Afrique'),
+                subtitle: Text('Version 1.0.0'),
                 contentPadding: EdgeInsets.zero,
               ),
               ListTile(
-                leading: const Icon(Icons.menu_book_rounded),
-                title: const Text('Recettes'),
-                subtitle: const Text(
+                leading: Icon(Icons.menu_book_rounded),
+                title: Text('Recettes'),
+                subtitle: Text(
                   'Catalogue de plats africains avec recherche, '
                   'détails et proposition de recettes.',
                 ),
@@ -133,7 +133,7 @@ class _ThemeSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final current = context.watch<ThemeProvider>().mode;
-    final options = const [
+    const options = [
       (ThemeMode.system, 'Système', Icons.brightness_auto_rounded),
       (ThemeMode.light, 'Clair', Icons.light_mode_rounded),
       (ThemeMode.dark, 'Sombre', Icons.dark_mode_rounded),

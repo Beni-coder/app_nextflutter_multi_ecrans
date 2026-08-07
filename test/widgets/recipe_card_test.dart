@@ -10,7 +10,7 @@ void main() {
     testWidgets('renders name, country, time, servings and rating', (
       tester,
     ) async {
-      await pumpWidget(tester, RecipeCard(recipe: sampleRecipe));
+      await pumpWidget(tester, const RecipeCard(recipe: sampleRecipe));
 
       expect(find.text('Test Mafé'), findsOneWidget);
       expect(find.text('Mali'), findsOneWidget);
@@ -20,7 +20,7 @@ void main() {
     });
 
     testWidgets('shows the category badge', (tester) async {
-      await pumpWidget(tester, RecipeCard(recipe: sampleRecipe));
+      await pumpWidget(tester, const RecipeCard(recipe: sampleRecipe));
       expect(find.text('Plat principal'), findsOneWidget);
     });
 
@@ -40,7 +40,7 @@ void main() {
     testWidgets('renders a trailing widget when provided', (tester) async {
       await pumpWidget(
         tester,
-        RecipeCard(recipe: sampleRecipe, trailing: const Icon(Icons.bookmark)),
+        const RecipeCard(recipe: sampleRecipe, trailing: Icon(Icons.bookmark)),
       );
 
       expect(find.byIcon(Icons.bookmark), findsOneWidget);

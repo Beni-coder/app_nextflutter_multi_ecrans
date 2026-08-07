@@ -203,13 +203,24 @@ class _Header extends StatelessWidget {
             Text(recipe.country, style: theme.textTheme.titleMedium),
             if (recipe.isVegetarian) ...[
               const SizedBox(width: 12),
-              Icon(Icons.eco_rounded, size: 16, color: Colors.green),
+              const Icon(Icons.eco_rounded, size: 16, color: Colors.green),
               const SizedBox(width: 4),
               Text(
                 'Végétarien',
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: Colors.green,
                   fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+            if (recipe.rating > 0) ...[
+              const Spacer(),
+              const Icon(Icons.star_rounded, size: 18, color: Colors.amber),
+              const SizedBox(width: 4),
+              Text(
+                recipe.rating.toStringAsFixed(1),
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ],

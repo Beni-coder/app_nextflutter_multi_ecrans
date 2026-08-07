@@ -91,18 +91,61 @@ data (RecipeRepository)  →  providers (ChangeNotifier)  →  screens / widgets
   `screens/` n'importe la couche `data/`** — la donnée n'est jamais codée en
   dur dans l'UI.
 
-### Navigation (GoRouter)
-| Route nommée | Chemin | Écran |
+### Providers (état et logique métier)
+
+La logique métier vit dans `lib/providers/` et est consommée par l'UI ; les
+écrans n'implémentent ni la recherche ni l'ajout eux-mêmes.
+
+| Provider | API principale | Utilisée par l'écran |
 | --- | --- | --- |
-| `home` | `/` | Accueil |
-| `recipes` | `/recipes` | Liste (avec `?cat=` optionnel) |
-| `recipe` | `/recipe/:id` | Détail (paramètre `id`) |
-| `addRecipe` | `/add` | Formulaire d'ajout |
-| `favorites` | `/favorites` | Favoris |
-| `settings` | `/settings` | Réglages |
+| `ThemeProvider` | `mode` (get/set), `toggle()` | `SettingsScreen`, `app.dart` |
+| `FavoritesProvider` | `toggle(id)`, `isFavorite(id)`, `recipes` | `FavoritesScreen`, `FavoriteToggle`, `RecipeDetailScreen` |
+| `RecipesProvider` | `recipes`, `byId(id)`, **`search({query, category})`**, **`add({...})`** | `RecipesScreen`, `HomeScreen`, `RecipeDetailScreen`, `AddRecipeScreen` |
+
+En particulier :
+
+- **Recherche / filtrage** — `RecipesProvider.search({query, category})`
+  (`lib/providers/recipes_provider.dart`) filtre sur le nom, le pays et la
+  catégorie. L'écran `RecipesScreen` l'appelle directement :
+  `provider.search(query: _query, category: _category)`
+  (`lib/screens/recipes_screen.dart`), et la `SearchFilterBar` met à jour
+  `_query` / `_category` en temps réel.
+- **Ajout d'une recette** — `RecipesProvider.add({...})` crée la recette (id
+  `user-<timestamp>`), l'ajoute au catalogue live et appelle
+  `notifyListeners()`. Le formulaire `AddRecipeScreen` l'invoque à la
+  soumission valide :
+  `context.read<RecipesProvider>().add(...)` (`lib/screens/add_recipe_screen.dart`),
+  puis navigue vers le détail de la recette créée.
+
+### Navigation (GoRouter)
+| Route nommée | Chemin | Écran | Type |
+| --- | --- | --- | --- |
+| `home` | `/` | Accueil | branche (shell) |
+| `recipes` | `/recipes` | Liste (avec `?cat=` optionnel) | branche (shell) |
+| `recipe` | `/recipe/:id` | Détail (paramètre `id`) | route poussée |
+| `addRecipe` | `/add` | Formulaire d'ajout (`AddRecipeScreen`) | route poussée |
+| `favorites` | `/favorites` | Favoris | branche (shell) |
+| `settings` | `/settings` | Réglages | branche (shell) |
+
+Toutes les routes sont définies et accessibles dans
+`lib/router/app_router.dart`. Les 4 destinations principales sont des branches
+d'une `StatefulShellRoute.indexedStack` (barre/rail persistant) ; `/recipe/:id`
+et `/add` sont des routes « poussées » au-dessus du shell, accessibles depuis
+l'accueil (FAB « Ajouter », cartes de recettes), la liste (`+`) et le détail.
 
 La barre de navigation (`NavigationBar` / `NavigationRail`) est rendue
 persistante grâce à une `StatefulShellRoute.indexedStack`.
+
+### Modèle de données
+
+`Recipe` (`lib/models/recipe.dart`) est un modèle immuable : `id`, `name`,
+`country`, `category`, `difficulty`, `description`, `ingredients`, `steps`,
+`prepTimeMinutes`, `cookTimeMinutes`, `servings`, `emoji`, `colorValue`,
+`rating`, `isVegetarian`, plus les getters `totalTimeMinutes` et `color` et un
+`copyWith`. **Tous les champs sont utilisés par l'UI** : en particulier
+`rating` est **affiché** sur les cartes (`RecipeCard`) et sur l'écran de détail
+(étoile + note), et **pilote le tri** de la section « Recettes populaires » de
+l'accueil.
 
 ### Les 6 écrans (tous implémentés)
 
@@ -169,7 +212,10 @@ flutter run -d windows      # ou -d chrome / -d <device-id>
 ##  Lancement
 
 ### Pré-requis
-- Flutter **3.32+** / Dart **3.12+** (`flutter --version`)
+- Flutter **3.32+** / Dart **3.12+** (`flutter --version`). Cette contrainte
+  est également déclarée dans `pubspec.yaml` (`environment.sdk: ^3.12.2` et
+  `environment.flutter: ">=3.32.0"`), donc `flutter pub get` échouera
+  explicitement avec un SDK trop ancien.
 
 ### Installation & exécution
 ```bash
@@ -189,6 +235,15 @@ flutter test          # 78 tests (unitaires, widgets et intégration)
 flutter analyze       # Analyse statique (0 problème attendu)
 dart format lib test  # Formatage du code
 ```
+
+**Configuration d'analyse stricte.** `analysis_options.yaml` active le jeu
+recommandé `flutter_lints` **sans désactiver aucune règle**, active
+`strict-casts`, et ajoute une trentaine de règles (par ex.
+`prefer_const_constructors`, `prefer_final_locals`, `prefer_single_quotes`,
+`require_trailing_commas`, `sort_child_properties_last`,
+`use_full_hex_values_for_flutter_colors`, `unawaited_futures`, …). L'objectif
+« 0 problème » est atteint en **respectant** les règles (et via
+`dart fix --apply`), jamais en les silencant. La CI rejette toute régression.
 
 Le projet est couvert par une suite de tests organisée par couche, ce qui
 vérifie la logique métier comme le rendu de l'interface :

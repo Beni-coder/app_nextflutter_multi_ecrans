@@ -12,7 +12,7 @@ void main() {
       final favorites = FavoritesProvider();
       await pumpWidget(
         tester,
-        FavoriteToggle(recipeId: 'bissap', compact: true),
+        const FavoriteToggle(recipeId: 'bissap', compact: true),
         providers: [ChangeNotifierProvider.value(value: favorites)],
       );
 
@@ -31,7 +31,7 @@ void main() {
       final favorites = FavoritesProvider();
       await pumpWidget(
         tester,
-        FavoriteToggle(recipeId: 'bissap', compact: true),
+        const FavoriteToggle(recipeId: 'bissap', compact: true),
         providers: [ChangeNotifierProvider.value(value: favorites)],
       );
 

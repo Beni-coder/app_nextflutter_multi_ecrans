@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../models/recipe.dart';
 import '../data/recipe_repository.dart';
+import '../models/recipe.dart';
 
 /// Holds the user's favorite recipes as a set of ids.
 ///
